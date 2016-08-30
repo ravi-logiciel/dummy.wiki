@@ -5,65 +5,21 @@ This document is to keep specifications of the Job Progress Web API
 
 1. **[Subscriber](#user-content-subscriber)**
     1. **[Add Subscriber](#user-content-add-subscriber)**
-    2. **[List Subscribers](#user-content-list-subscribers)**
-    3. **[View Subscriber](#user-content-view-subscriber)**
-    4. **[Subscriber Signup](#user-content-subscriber-signup)**
-    5. **[Edit Subscriber](#user-content-edit-subscriber)**
-    6. **[Workcenter](#user-content-workcenter)**
-    7. **[Add Subscriber billing details](#user-content-add-subscriber-billing-details)**
-    8. **[Update Billing (Card details)](#user-content-update-billing-card-details)**
-    9. **[Update Billing (Address details)](#user-content-update-billing-address-details)**
-    10. **[View Billing details](#user-content-view-billing-details)**
-    11. **[Subscriber Activation](#user-content-subscriber-activation)**
-    12. **[Subscriber Suspend](#user-content-subscriber-suspend)**
-    13. **[Subscriber Reactivate](#user-content-subscriber-reactivate)**
-    14. **[Subscriber Unsubscribe](#user-content-subscriber-unsubscribe)**
-    15. **[Subscriber Terminate](#user-content-subscriber-terminate)**
 2. **[Company](#user-content-company)**
     1. **[Company User](#user-content-company-user)**
         1. **[Add User](#user-content-add-user)**
-        2. **[Add Standard User](#user-content-add-standard-user)**
-        3. **[Edit User](#user-content-edit-user)**
-        4. **[List Users](#user-content-list-users)**
-        5. **[View User](#user-content-view-user)**
-        6. **[Upload Profile Pic](#user-content-upload-profile-pic)**
-        7. **[Delete LabourProfile Pic](#user-content-delete-profile-pic)**
-        8. **[User Activate Or Deactivate](#user-content-user-activate-or-deactivate)**       
-        9. **[User Daily Plans Count](#user-content-user-daily-plans-count)**
-        10. **[Change Role](#user-content-change-role)**
-        11. **[Forgot password](#user-content-forgot-password)** 
-        12. **[Reset Password](#user-content-reset-password)**
-        13. **[Add Or Update Signature](#user-content-add-or-update-signature)**
-        14. **[Get Signatures](#user-content-get-signature)**
-        15. **[Get Users Listing](#user-content-get-users-listing)**  
     2. **[Add company note](#user-content-add-company-note)**
     3. **[List company notes](#user-content-list-company-notes)**
-    4. **[Upload Company logo](#user-content-upload-company-logo)**
-    5. **[Companies Trades list](#user-content-companies-trades-list)**
-    6. **[Company Setup Actions List](#user-content-company-setup-actions-list)**
-    7. **[Company states save](#user-content-company-states-save)**
-    8. **[Get Company States](#user-content-get-company-states)**
-    9. **[Social Media](#user-content-social-media)**
+    4. **[Get Company States](#user-content-get-company-states)**
+    5. **[Social Media](#user-content-social-media)**
         1. **[Social Media Connect](#user-content-social-media-connect)**
         2. **[Social Media Linkedin Connect](#user-content-social-media-linkedin-connect)**
-        3. **[Social Media Share](#user-content-social-media-share)**
-        4. **[Social Media Disconnect](#user-content-social-media-disconnect)**
-        5. **[Social Media Connects List](#user-content-social-media-connects-list)**
-        6. **[Social Media Get User Pages List](#user-content-social-media-get-pages-list)**
-        7. **[Social Media Connect pages](#user-content-social-media-connect-pages)**
         
 3. **[Account Managers](#user-content-account-managers)**
     1. **[Add Account Manager](#user-content-add-account-manager)**
     2. **[Update Account Manager](#user-content-update-account-manager)**
     3. **[Account Managers List](#user-content-account-managers-list)**
-    4. **[Account Managers List With Full Detail](#user-content-account-managers-list-with-full-detail)**
-    5. **[View Account Manager](#user-content-view-account-manager)**
-    6. **[Account Manager Delete](#user-content-account-manager-delete)**
-    7. **[Account Manager Verify](#user-content-account-manager-verify)**
-    8. **[Account Manager Upload Profile Picture](#user-content-account-manager-upload-profile-picture)**
-    9. **[Account Manager Delete Profile Picture](#user-content-account-manager-delete-profile-picture)**
-    10. **[Account Manager Workcenter](#user-content-account-manager-workcenter)**
-    11. **[Account Manager Activate Or Deactivate](#user-content-account-manager-activate-or-deactivate)** 
+    4. **[Account Manager Activate Or Deactivate](#user-content-account-manager-activate-or-deactivate)** 
 4. **[Countries list](#user-content-countries-list)**
 
 ### Subscriber
@@ -75,381 +31,9 @@ Super Admin
 ##### Endpoint
 POST - /subscribe
 ##### Request Params
-| Name| Value 
---- | --- |
-| **company_name** | Company name 
-| **office_email** | Primary email id of the company
-| **office_phone** | Primary Contact no of the company
-| **office_fax** | Fax number of company
-| **office_additional_phone** | Array of additional phone numbers
-| **office_additional_email** | Array of additional email addresses
-| **office_address** | Office address of company
-| **office_address_line_1** | Office address line 1 
-| **office_city** | City name of company
-| **office_state_id** | Id associate to states table
-| **office_zip** | Office zip code
-| **office_country_id** | Id associate to countries table 
-| **account_manager_id** | Id associate to account manager
-| **logo** | Company logo image name
-| **timezone** | Company timezone
-| **first_name** | Subscriber’s first name
-| **last_name** | Subscriber’s last name
-| **password** | Subscriber password
-| **password_confirmation** | Confirmation password
-| **notes** | Text
-| **product_id** | Id Associate to a product
-##### Response
-Body:
-```javascript
-{
-    "message": "Subscriber save successfully.",
-    "subscriber": {
-        "id": 1,
-   "company_name": "Murazik and Sons",
-    "office_email": "modesto95@block.com",
-    "office_phone": "98745631200",
-    "office_address": "21646",
-    "office_address_line_1": "",
-    "office_fax": "98745631200",
-    "office_street": null,
-    "office_city": "ldh",
-    "office_zip": "10011",
-    "office_state_id": 1,
-    "office_state": {
-        "id": 1,
-        "name": "Alabama",
-        "code": "AL",
-        "country_id": 1
-    },
-    "office_country_id": 1,
-    "office_country": {
-        "id": 1,
-        "name": "United States",
-        "code": "us"
-    },
-    "logo": null,
-    "subscription_date": "2014-11-27 10:00:58",
-    "account_manager_id": 1,
-    "status": 200        
-     ]
-   }
-}
-```
-#### List Subscribers
-Return list of all subscribers
-##### Access
-Super Admin
-##### Endpoint
-Get - /subscribers
-##### Request Params
-| Name | Value 
---- | --- | 
-| **Includes** | Array of keys :-  **subs** -- To  get company’s subscriber user (Admin) **account_manager** -- To get company’s account manager **notes** -- To get company’s notes array **meta** -- To get meta data like users and contratores counts **subscription** -- To get company's subscription details
-##### sorting:-
-| Name | Value 
---- | --- |
-| **id** | By id
-| **Name** | By Company Name
-| **created_at** | By Subscription date
-| **users.first_name** | By admin
-| **users.email** | By email
-| **keyword** | Combine searchby user full name or company name
 
-##### searching:-
-| Name | Value 
---- | --- |
-| **account_manager_id**  | Id associate to account manager
-| **company_name** | Company name
-| **company_id** | Id of company
-| **Admin** | Name of company admin 
-| **Email** | Email address of admin
-| **activation_date** | date fromate **Y-m-d**
-| **activation_date_end** | date format **Y-m-d**
-| **activated** | status: true**(1)** or false**(0)**
-
-##### Response Params
-Body:
-```javascript
- {
-    "id": 1,
-    "company_name": "Murazik and Sons",
-    "office_email": "modesto95@block.com",
-    "office_phone": "98745631200",
-    "office_address": "21646",
-    "office_address_line_1": "",
-    "office_fax": "98745631200",
-    "office_street": null,
-    "office_city": "ldh",
-    "office_zip": "10011",
-    "office_state_id": 1,
-    "office_state": {
-        "id": 1,
-        "name": "Alabama",
-        "code": "AL",
-        "country_id": 1
-    },
-    "office_country_id": 1,
-    "office_country": {
-        "id": 1,
-        "name": "United States",
-        "code": "us"
-    },
-    "logo": null,
-    "subscription_date": "2014-11-27 10:00:58",
-    "account_manager_id": 1,
-    "status": 200
-}
-```  
-#### View Subscriber
-##### Endpoint
-Get - /subscriber/show
-##### Headers
-| Name | Value
---- | --- |
-| **company-scope** | Company id (required)
-##### Request Params
-| Name | Value
---- | --- |
-| **Includes** | Array of keys :- **subs**    – To  get company’s subscriber user (Admin) **account_manager**  – To get company’s account manager **notes**   – To get company’s notes array **meta**  – To get meta data like users and contratores counts **subscription** -- To get company's subscription details **coupons_redeemed** -- To get applied coupons **ev_client** -- To get Eagle view client *quickbook* -- to get quickbook company id
-##### Response Params
-```javascript
-Body:
- {
-    "id": 1,
-    "company_name": "Murazik and Sons",
-    "office_email": "modesto95@block.com",
-    "office_phone": "98745631200",
-    "office_address": "21646",
-    "office_address_line_1": "",
-    "office_fax": "98745631200",
-    "office_street": null,
-    "office_city": "ldh",
-    "office_zip": "10011",
-    "office_state_id": 1,
-    "office_state": {
-        "id": 1,
-        "name": "Alabama",
-        "code": "AL",
-        "country_id": 1
-    },
-    "office_country_id": 1,
-    "office_country": {
-        "id": 1,
-        "name": "United States",
-        "code": "us"
-    },
-    "logo": null,
-    "subscription_date": "2014-11-27 10:00:58",
-    "account_manager_id": 1,
-    "status": 200
-}
-```
-#### Subscriber Signup
-##### Endpoint
-POST - /subscriber/signup
-##### Request Params
-| Name | Value
---- | --- |
-| **company_details[]** | Array of company details with following fields
-| **company_details[company_name]** | Company name
-| **company_details[phone]** | Primary Contact no of the company
-| **company_details[email]** | Primary email id of the company
-| **company_details[address]** | Office address of company
-| **company_details[address_line_1]** | Office address line 1 
-| **company_details[city]** | City name of company
-| **company_details[state_id]** | Id associate to states table
-| **company_details[country_id]** | Id associate to countries table
-| **company_details[zip]** | Office zip code
-| **company_details[fax]** | Fax number of company
-| **company_details[additional_phone]** | Array of additional phone numbers
-| **company_details[additional_email]** | Array of additional email addresses
-| **company_details[trades]** | Array of trades ids
-| **company_details[timezone]** | Timezone string
-| **company_details[company_country]** | Country id
-| **company_details[states]** | Array of states ids
-| **company_details[account_manager_id]** | (optional) Id Associate to Account Manager
-|  | 
-| **admin_details[]** | Array of company's admin details with following fields
-| **admin_details[first_name]** | First name of admin user
-| **admin_details[last_name]** | Last name of admin user
-| **admin_details[email]** | email address of admin user (it will used as username)
-| **admin_details[password]** | Password of min length 6
-| **admin_details[password_confirmation]** | Confirm password
-| **admin_details[same_as_company_address]** | Address same as company address - Bool value ( If it is true next address fields not required )
-| **admin_details[address]** | Address
-| **admin_details[address_line_1]** | Address line one
-| **admin_details[city]** | City
-| **admin_details[state_id]** | State id
-| **admin_details[country_id]** | Country id
-| **admin_details[zip]** | Zip or postal code
-| |
-| **billing_details[]** | Array of billing details with following fields
-| **billing_details[cards_details]** | Array of card details
-| **billing_details[token]** | Billing Recurly token
-| **billing_details[product_id]** | Product id associate to products table
-| **billing_details[setup_fee_coupon]** | Setup fee coupon code
-| **billing_details[monthly_fee_coupon]** | Monthly fee coupon code
-| **billing_details[email]** | Billing Email address
-| **billing_details[same_as_company_address]** | (bool value) Whether billing address is same as company address
-| |
-| **billing_address[]** | Array of billing address fields
-| **billing_address[address]** | Billing address
-| **billing_address[address_line_1]** | Address line one
-| **billing_address[city]** | City name
-| **billing_address[state_id]** | State id associate to state table
-| **billing_address[country_id]** | Country id associate to country table
-| **billing_address[zip]** | zip or postal code
-
-#### Edit Subscriber
-##### Headers
-| Name | Value
---- | --- |
-| **company-scope** | Company id (required)
-##### Endpoint
-Put - / subscriber/update
-##### Request Params
-| Name | Value
---- | --- |
-| **company_name** | Company name
-| **office_email** | Primary email id of the company
-| **office_phone** | Primary Contact no of the company
-| **office_fax** | Fax number of company
-| **office_additional_phone** | Array of additional phone numbers
-| **office_additional_email** | Array of additional email addresses
-| **office_address** | Office address of company
-| **office_address_line_1** | Office address line 1 
-| **office_city** | City name of company
-| **office_state_id** | Id associate to states table
-| **office_zip** | Office zip code
-| **office_country_id** | Id associate to countries table 
-| **account_manager_id** | Id associate to account manager
-| **logo**| Company logo image name
-##### Response Params
-```javascript
-{
-    "message": "Company updated successfully.",
-    "status": 200
-}
-```
----
-
-#### Workcenter
-##### Endpoint
-Get - /workcenter
-
-##### Add Subscriber billing details
-Add customers billing details after creating a subscriber
-##### Endpoint
-POST - /subscriber/billing
-##### Request Params
-| Name | Value
---- | --- |
-| **company_id** | Id associate to a Company
-| **token** | Recurly billing token
-| **card_details** | Card details array
-| **address** | Billing address
-| **address_line_1** | Billing address line 1
-| **city** | City name
-| **state_id** | State Id
-| **country_id** | Country Id
-| **zip** | Zip or Postal code
-| **email** | Billing email address
-
-##### Update Billing (Card details)
-##### Endpoint
-POST - /subscriber/billing
-##### Request Params
-| Name | Value
---- | --- |
-| **company_id** | Id associate to a Company
-| **token** | Recurly billing token
-| **card_details** | Card details array
-| **address** | Billing address
-| **address_line_1** | Billing address line 1
-| **city** | City name
-| **state_id** | State Id
-| **country_id** | Country Id
-| **zip** | Zip or Postal code
-| **email** | Billing email address
-
-##### Update Billing (Address details)
-##### Endpoint
-PUT - /subscriber/billing
-##### Request Params
-| Name | Value
---- | --- |
-| **company_id** | Id associate to a Company
-| **address** | Billing address
-| **address_line_1** | Billing address line 1
-| **city** | City name
-| **state_id** | State Id
-| **country_id** | Country Id
-| **zip** | Zip or Postal code
-| **email** | Billing email address
-
-##### View Billing details
-##### Endpoint
-GET - /subscriber/billing
-##### Request Params
-| Name | Value
---- | --- |
-| **company_id** | Id associate to a Company
-
-###Subscriber Activation
-Activate the subscriber after billing
-##### Endpoint
-POST - /subscriber/activation
-##### Request Params
-| Name | Value
---- | --- |
-| **company_id** | (Required) Id associate to a Company
-
-###Subscriber Suspend
-##### Access
-Super Admin
-##### Endpoint
-POST - /subscriber/suspend
-##### Request Params
-| Name | Value
---- | --- |
-| **company_id** | (Required) Id associate to a Company
-| **password**   | (Required)
-
-###Subscriber Reactivate
-##### Access
-Super Admin
-##### Endpoint
-POST - /subscriber/reactivate
-##### Request Params
-| Name | Value
---- | --- |
-| **company_id** | (Required) Id associate to a Company
-| **password**   | (Required)
-
-###Subscriber Unsubscribe
-##### Access
-Admin
-##### Endpoint
-POST - /subscriber/unsubscribe
-##### Request Params
-| Name | Value
---- | --- |
-| **company_id** | (Required) Id associate to a Company
-| **password**   | (Required)
-
-###Subscriber Terminate
-##### Access
-Super Admin
-##### Endpoint
-POST - /subscriber/terminate
-##### Request Params
-| Name | Value
---- | --- |
-| **company_id** | (Required) Id associate to a Company
-| **password**   | (Required)
 
 #### Company Users
-
 ##### Add User
 ##### Endpoint
 Post- /company/users
@@ -461,57 +45,13 @@ Post- /company/users
 | Name | Value
 --- | --- |
 | **first_name** | First name of user
-| **last_name** | Last name of user
-| **position** | Position of user (string)
-| **group_id** |Id associate to g
-| **Departments** | Array of departments ids
-| **address** | Address of user
-| **address_line_1** | Second address of user
-| **city** | City name 
-| **state_id** | Id associate to state
-| **zip** | Zip code
-| **country_id** | Id associate to country
-| **Phone** | Phome number
-| **Email** | Email address (use as username)
-| **password** | Password for login
-| **password_confirmation** | Password for confirmation
-| **send_mail** | Send mail after account creation ( bool 1 or 0 )
-| **admin_privilege** | User will have admin privilege (bool)
 | **additional_phone** | Array of additional phone numbers
 ##### Response Params
 ```javascript
 {
     “message”: “User registered successfully.”,
-    “user”: {
-         "id": 2,
-        "first_name": "Pattie",
-        "last_name": "King",
-        "email": "von.joyce@yahoo.com",
-        "company_id": 1,
-        "company": "Murazik and Sons",
-        "admin_privilege": false,
-        "group": {
-            "id": 2,
-            "name": "admin"
-        },
-        "departments": [],
-        "profile": {
-            "id": 1,
-            "user_id": 2,
-            "phone": null,
-            "address": "7204 Filiberto Throughway\nPort Orabury, TX 52003-1056",
-            "address_line_1": null,
-            "city": "North Estevanborough",
-            "state_id": 29,
-            "state": "New Hampshire",
-            "country_id": 1,
-            "country": "United States",
-            "zip": "58217-3058",
-            "position": "Fugit fuga molestiae tenetur qui."
-    },
-“status”: 200
-        }
-      }     
+    “status”: 200
+}     
 ```
 ---
 ##### Add Standard User
@@ -581,18 +121,7 @@ Put- /company/users{id}
 | Name | Value
 --- | --- |
 | **first_name** | First name of user
-| **last_name** | Last name of user
-| **position** | Position of user (string)
-| **Departments** | Array of departments ids
-| **address** | Address of user
-| **address_line_1** | Second address of user
-| **City** | City name 
-| **state_id** | Id associate to state
-| **Zip** | Zip code
-| **country_id** | Id associate to country
-| **Phone** | Phome number
-| **Email** | Email address
-| **password** | Password for login
+
 | **password_confirmation** | Password for confirmation
 | **send_mail** | Send mail after account creation ( bool 1 or 0 )
 | **admin_privilege** | User will have admin privilege (bool)
@@ -705,20 +234,7 @@ Get - /company/users/{id}
         },
         "departments": [],
         "added_date": "2014-12-10 04:57:27",
-        "profile": {
-            "id": 1,
-            "user_id": 2,
-            "phone": null,
-            "address": "7204 Filiberto Throughway\nPort Orabury, TX 52003-1056",
-            "address_line_1": null,
-            "city": "North Estevanborough",
-            "state_id": 29,
-            "state": "New Hampshire",
-            "country_id": 1,
-            "country": "United States",
-            "zip": "58217-3058",
-            "position": "Fugit fuga molestiae tenetur qui."
-        }
+        
     },
     "status": 200
 }
@@ -1095,21 +611,7 @@ Post- /account_managers
 ##### Request Params
 | Name | Value
 --- | --- |
-| **first_name** | First name 
-| **last_name** | Last name
-| **state_id** | Id associate to state
-| **Trades** | Array of trades id
-| **email** | Email Address
-| **contact** | Contact number
-| **notes** | Text
-| **for_all_trades** | (bool) send 1 for true , 0  for false 
-| **social_security_number** | Social Security Number
-| **additional_emails** | Additional emails number array
-| **additional_phones** | Additional Phone number array
-| **address** | (required) Address
-| **city** | (required) City
-| **country_id** | (required) Country Id
-| **zip** | (required) Zip Code
+
 | **address_line_1** | (optional)
 | **managing_state_id** |(required)
 | **group_id** |(required) refer group list for account-managers
@@ -1130,19 +632,6 @@ PUT- /account_managers/{id}
 | **first_name** | First name 
 | **last_name** | Last name
 | **state_id** | Id associate to state
-| **Trades** | Array of trades id
-| **contact** | Contact number
-| **email** | Email Address
-| **notes** | Text
-| **for_all_trades** | (bool) send 1 for true , 0  for false 
-| **social_security_number** | Social Security Number
-| **additional_emails** | Additional emails number array
-| **additional_phones** | Additional Phone number array
-| **address** | (required) Address
-| **city** | (required) City
-| **country_id** | (required) Country Id
-| **zip** | (required) Zip Code
-| **address_line_1** | (optional)
 | **managing_state_id** |(required)
 ##### Response Params
 
@@ -1238,7 +727,6 @@ Post- /account_managers/profile_pic
 {
   "message": " Profile picture updated successfully.",
   "data": {
-    "profile_pic": "http://127.0.0.101/uploads/account_mangers/1_1444047366.jpg"
   },
   "status": 200
 }
@@ -1283,11 +771,7 @@ Get- /countries
 ```javascript
 {
     “data”: [
-        {
-            “id”: 1,
-            “name”: “United States”,
-            “code”: “us”
-        }
+        
     ],
     “status”: 200
 }
